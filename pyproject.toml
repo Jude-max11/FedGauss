@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedgauss"
+version = "1.0.0"
+description = "Client-level differentially private federated LoRA intrusion detection with low-rank projection"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Wenyu Ma"},
+    {name = "Xinlei Liu"},
+    {name = "Tao Hu"},
+    {name = "Ren Quan"},
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "torch>=2.1",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Jude-max11/FedGauss"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,58 @@
+data:
+  dirichlet_alpha: 0.5
+  drop_columns:
+  - Flow ID
+  - Source IP
+  - Destination IP
+  - Timestamp
+  - Fwd Header Length.1
+  label_col: Label
+  num_clients: 50
+  partition: label_skew
+  pretrain_fraction: 0.1
+  synthetic: false
+  test_csv: data/CICIDS2017_test.csv
+  test_size: 0.2
+  train_csv: data/CICIDS2017_train.csv
+  val_size: 0.1
+evaluation:
+  membership_inference: true
+  save_round_metrics: true
+federated:
+  batch_size: 128
+  clients_per_round: 10
+  local_epochs: 1
+  lr: 0.001
+  method: fedgauss_subspace_dp
+  min_client_samples: 20
+  rounds: 20
+  server_momentum: 0.0
+  weight_decay: 0.0001
+model:
+  dropout: 0.1
+  hidden_dims:
+  - 256
+  - 128
+  lora_alpha: 16
+  lora_rank: 8
+  pretrained_checkpoint: checkpoints/cicids2017_backbone.pt
+  require_pretrained: true
+  train_head: true
+  type: tabular_mlp
+privacy:
+  aggregation_composition: zcdp
+  clip_norm: 0.05
+  delta: 1.0e-05
+  delta_total: 1.0e-05
+  epsilon_total: 8.0
+  subspace_dim_per_tensor: 48
+  subspace_layout: layerwise
+  subspace_source: public_updates
+robustness:
+  enable_attack: false
+  malicious_ratio: 0.0
+run:
+  name: cicids2017_subspace_dp
+  seed: 7
+  device: auto
+  output_dir: results/cicids2017_subspace_dp

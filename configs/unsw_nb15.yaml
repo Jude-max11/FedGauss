@@ -1,0 +1,68 @@
+data:
+  dirichlet_alpha: 0.5
+  drop_columns:
+  - id
+  - attack_cat
+  label_col: label
+  max_test_rows: null
+  max_train_rows: null
+  num_clients: 50
+  partition: label_skew
+  pretrain_fraction: 0.1
+  synthetic: false
+  test_csv: data/UNSW_NB15_testing-set.csv
+  test_size: 0.2
+  train_csv: data/UNSW_NB15_training-set.csv
+  val_size: 0.1
+evaluation:
+  membership_inference: true
+  save_round_metrics: true
+federated:
+  batch_size: 128
+  clients_per_round: 10
+  local_epochs: 1
+  lr: 0.001
+  method: fedlora
+  min_client_samples: 20
+  rounds: 20
+  weight_decay: 0.0001
+model:
+  dropout: 0.1
+  hidden_dims:
+  - 256
+  - 128
+  lora_alpha: 16
+  lora_rank: 8
+  pretrained_checkpoint: checkpoints/unsw_nb15_backbone.pt
+  require_pretrained: true
+  train_head: true
+  type: tabular_mlp
+pretraining:
+  batch_size: 256
+  epochs: 20
+  lr: 0.001
+  num_workers: 0
+  patience: 5
+  weight_decay: 0.0001
+privacy:
+  clip_norm: 1.0
+  delta: 1.0e-05
+  delta_total: 1.0e-05
+  epsilon_max: 4.0
+  epsilon_min: 0.5
+  epsilon_total: 8.0
+  fixed_epsilon: 2.0
+  gamma: 6.0
+  max_uploads_per_client: 4
+  risk_threshold: 0.5
+robustness:
+  attack_scale: 5.0
+  attack_type: subspace_shift
+  enable_attack: false
+  malicious_ratio: 0.0
+  trim_ratio: 0.2
+run:
+  name: unsw_nb15
+  seed: 7
+  device: auto
+  output_dir: results/unsw_nb15

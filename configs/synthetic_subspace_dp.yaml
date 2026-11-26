@@ -1,0 +1,61 @@
+run:
+  name: synthetic_subspace_dp
+  seed: 7
+  device: cpu
+  output_dir: results/synthetic_subspace_dp
+
+data:
+  synthetic: true
+  n_samples: 600
+  n_features: 20
+  n_classes: 3
+  label_col: label
+  test_size: 0.2
+  val_size: 0.1
+  max_train_rows: null
+  max_test_rows: null
+  drop_columns: []
+  partition: label_skew
+  dirichlet_alpha: 0.5
+  num_clients: 8
+
+model:
+  hidden_dims: [32]
+  lora_rank: 2
+  lora_alpha: 4
+  dropout: 0.0
+  train_head: true
+
+federated:
+  method: fedgauss_subspace_dp
+  rounds: 2
+  clients_per_round: 4
+  local_epochs: 1
+  batch_size: 32
+  lr: 0.003
+  weight_decay: 0.0
+  min_client_samples: 10
+
+privacy:
+  epsilon_total: 8.0
+  delta_total: 1.0e-5
+  max_uploads_per_client: 2
+  epsilon_min: 0.5
+  epsilon_max: 4.0
+  delta: 5.0e-6
+  fixed_epsilon: 2.0
+  clip_norm: 1.0
+  gamma: 6.0
+  risk_threshold: 0.5
+  subspace_dim: 16
+  subspace_seed: 20260730
+  aggregation_epsilon: 4.0
+  aggregation_delta: 5.0e-6
+
+robustness:
+  enable_attack: false
+  malicious_ratio: 0.0
+
+evaluation:
+  membership_inference: false
+  save_round_metrics: true

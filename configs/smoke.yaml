@@ -1,0 +1,60 @@
+run:
+  name: smoke_fedgauss
+  seed: 7
+  device: auto
+  output_dir: results
+
+data:
+  synthetic: true
+  n_samples: 3000
+  n_features: 30
+  n_classes: 4
+  label_col: label
+  test_size: 0.2
+  val_size: 0.1
+  max_train_rows: null
+  max_test_rows: null
+  drop_columns: []
+  partition: label_skew
+  dirichlet_alpha: 0.5
+  num_clients: 20
+
+model:
+  hidden_dims: [128, 64]
+  lora_rank: 4
+  lora_alpha: 8
+  dropout: 0.1
+  train_head: true
+
+federated:
+  method: fedgauss_subspace_dp
+  rounds: 5
+  clients_per_round: 8
+  local_epochs: 1
+  batch_size: 64
+  lr: 0.003
+  weight_decay: 0.0001
+  min_client_samples: 20
+
+privacy:
+  epsilon_total: 8.0
+  delta_total: 1.0e-5
+  max_uploads_per_client: 2
+  epsilon_min: 0.5
+  epsilon_max: 4.0
+  delta: 1.0e-5
+  clip_norm: 1.0
+  gamma: 6.0
+  risk_threshold: 0.5
+  fixed_epsilon: 2.0
+
+robustness:
+  enable_attack: false
+  attack_type: subspace_shift
+  malicious_ratio: 0.0
+  attack_scale: 5.0
+  trim_ratio: 0.2
+
+evaluation:
+  membership_inference: true
+  save_round_metrics: true
